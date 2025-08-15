@@ -1,0 +1,461 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>The Taste of Summer: Bole & Fish</title>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;500;700&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      * {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "Poppins", sans-serif;
+        background-color: #fff8f1;
+        color: #333;
+        line-height: 1.6;
+        scroll-behavior: smooth;
+      }
+      header.hero {
+        min-height: 100vh;
+        background: linear-gradient(
+            to bottom,
+            rgba(0, 0, 0, 0.5),
+            rgba(0, 0, 0, 0.6)
+          ),
+          url("https://s3.amazonaws.com/shecodesio-production/uploads/files/000/171/475/original/bole3_upscaled.png?1753990703")
+            center/cover no-repeat;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        text-align: center;
+        color: white;
+        position: relative;
+        padding-bottom: 0;
+        margin-bottom: -40px;
+      }
+      .overlay h1 {
+        font-size: 3.5rem;
+        font-weight: 700;
+        animation: fadeInDown 1.2s ease forwards;
+        margin-bottom: 10px;
+      }
+      .overlay p {
+        font-size: 1.3rem;
+        font-style: italic;
+        animation: fadeInUp 1.2s ease forwards;
+        margin-bottom: 25px;
+      }
+      .scroll-btn {
+        padding: 12px 24px;
+        background: #ff9800;
+        color: white;
+        font-weight: bold;
+        border-radius: 8px;
+        text-decoration: none;
+        transition: 0.3s;
+      }
+      .scroll-btn:hover {
+        background: #e65100;
+        box-shadow: 0 0 12px rgba(255, 152, 0, 0.6);
+      }
+      .wave {
+        display: block;
+        margin: 0;
+        position: relative;
+        top: -1px;
+      }
+      section {
+        padding: 60px 20px;
+        max-width: 1100px;
+        margin: 0 auto;
+        opacity: 0;
+        transform: translateY(30px);
+        transition: opacity 1s ease, transform 1s ease;
+      }
+      section.visible {
+        opacity: 1;
+        transform: translateY(0);
+      }
+      .story-content,
+      .grid {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 40px;
+      }
+      .left-content,
+      .right-content,
+      .text,
+      .image {
+        flex: 1 1 45%;
+      }
+      img {
+        width: 100%;
+        border-radius: 12px;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+        transition: transform 0.4s ease;
+        cursor: pointer;
+      }
+      img:hover {
+        transform: scale(1.05);
+      }
+      .recipe-section,
+      .testimonial,
+      .nutrition-facts,
+      .fun-fact,
+      .order,
+      .gallery,
+      .outro {
+        background: #fff;
+        border-radius: 12px;
+        box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+        padding: 30px;
+        margin-top: 40px;
+      }
+      .right-content img {
+        max-width: 80%;
+        display: block;
+        margin: 0 auto 20px;
+      }
+      .cta-button,
+      .order-btn {
+        display: inline-block;
+        padding: 12px 24px;
+        background: #e65100;
+        color: #fff;
+        font-weight: bold;
+        border-radius: 8px;
+        text-decoration: none;
+        margin-top: 15px;
+        transition: background 0.3s, box-shadow 0.3s;
+      }
+      .cta-button:hover,
+      .order-btn:hover {
+        background: #bf360c;
+        box-shadow: 0 0 10px rgba(230, 81, 0, 0.4);
+      }
+      .testimonial blockquote {
+        font-style: italic;
+        border-left: 5px solid #ff9800;
+        padding-left: 15px;
+        margin: 10px 0;
+      }
+      .nutrition-facts ul,
+      .recipe-section ul,
+      .recipe-section ol {
+        margin-left: 20px;
+      }
+      .gallery-grid {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 20px;
+      }
+      .fun-fact {
+        background-color: #fff8e1;
+        border-left: 6px solid #ff9800;
+      }
+      .order {
+        background-color: #ffefdb;
+        text-align: center;
+      }
+      .outro blockquote {
+        text-align: center;
+        font-style: italic;
+        color: #555;
+      }
+      .spice-slider {
+        text-align: center;
+        margin-top: 30px;
+      }
+      .spice-slider input[type="range"] {
+        width: 80%;
+        margin-top: 10px;
+      }
+      .spice-emoji {
+        font-size: 2rem;
+        margin-top: 10px;
+        font-weight: bold;
+        display: block;
+      }
+      .lightbox {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100%;
+        height: 100%;
+        background: rgba(0, 0, 0, 0.8);
+        display: none;
+        justify-content: center;
+        align-items: center;
+        z-index: 9999;
+      }
+      .lightbox img {
+        max-width: 90%;
+        max-height: 80%;
+        border-radius: 8px;
+      }
+      .lightbox.active {
+        display: flex;
+      }
+
+      @keyframes fadeInDown {
+        from {
+          opacity: 0;
+          transform: translateY(-30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @keyframes fadeInUp {
+        from {
+          opacity: 0;
+          transform: translateY(30px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+      @media screen and (max-width: 768px) {
+        .left-content,
+        .right-content,
+        .text,
+        .image {
+          flex: 1 1 100%;
+        }
+        .overlay h1 {
+          font-size: 2.2rem;
+        }
+      }
+      #story {
+        padding-top: 20px;
+      }
+      footer {
+        text-align: center;
+        padding: 15px;
+        background-color: #f8f9fa;
+        font-family: Arial, sans-serif;
+        font-size: 14px;
+        color: #555;
+        border-top: 1px solid #ddd;
+        margin-top: 30px;
+      }
+
+      footer a {
+        color: #0077b5;
+        text-decoration: none;
+        font-weight: bold;
+      }
+
+      footer a:hover {
+        text-decoration: underline;
+        color: #005582;
+      }
+    </style>
+  </head>
+  <body>
+    <header class="hero">
+      <div class="overlay">
+        <h1>Port Harcourt Bole</h1>
+        <p>Grilled Plantain & Fish in Spicy Pepper Sauce</p>
+        <a href="#story" class="scroll-btn">Scroll to Taste</a>
+      </div>
+    </header>
+    <svg class="wave" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 320">
+      <path
+        fill="#fff8f1"
+        fill-opacity="1"
+        d="M0,160L80,160C160,160,320,160,480,154.7C640,149,800,139,960,144C1120,149,1280,171,1360,181.3L1440,192L1440,0L1360,0C1280,0,1120,0,960,0C800,0,640,0,480,0C320,0,160,0,80,0L0,0Z"
+      ></path>
+    </svg>
+
+    <section id="story">
+      <div class="story-content">
+        <div class="left-content">
+          <img
+            src="https://s3.amazonaws.com/shecodesio-production/uploads/files/000/172/307/original/boleFestival.jpeg?1755294476"
+            alt="Bole Festival"
+          />
+          <h2>The Story Behind the Smoke</h2>
+          <p>
+            Bole, pronounced <strong>“bo-leh”</strong>, is more than food — it’s
+            a cultural symbol of Southern Nigeria, especially Port Harcourt.
+            Every weekend, the streets come alive with the aroma of roasted
+            plantains, spicy pepper sauce, and perfectly grilled fish. It’s a
+            dish that unites families, friends, and even strangers under the joy
+            of sharing.
+          </p>
+          <p>
+            The <strong>Port Harcourt Bole Festival</strong>, one of the largest
+            food festivals in Africa, celebrates this smoky delicacy with music,
+            dance, and thousands of happy food lovers. People travel from all
+            over Nigeria and beyond just to get a taste of authentic bole served
+            hot off the grill.
+          </p>
+          <p>
+            Though bole (plantain) is traditionally paired with grilled fish,
+            you can also enjoy it with
+            <strong>roasted yam, roasted potato</strong>, or even a delicious
+            <strong>mixed combo plate</strong> for extra variety. However you
+            serve it, it’s guaranteed to bring the taste of summer straight to
+            your plate.
+          </p>
+          <a href="#order" class="cta-button">Order Your Summer Plate</a>
+        </div>
+        <div class="right-content">
+          <img
+            src="https://s3.amazonaws.com/shecodesio-production/uploads/files/000/171/475/original/bole3_upscaled.png?1753990703"
+            alt="Bole and Fish"
+          />
+          <div class="recipe-section">
+            <h3>Bole Recipe</h3>
+            <p>Make your own Port Harcourt Bole at home:</p>
+            <ul>
+              <li>🍌 Ripe plantains</li>
+              <li>🌶️ Blended pepper sauce</li>
+              <li>🐟 Grilled fish (mackerel preferred)</li>
+              <li>🧂 Palm oil, salt, seasonings</li>
+              <li>🧅 Optional: onions, utazi, garden egg</li>
+            </ul>
+            <ol>
+              <li>Roast plantains till golden.</li>
+              <li>Grill marinated fish.</li>
+              <li>Blend and simmer pepper sauce.</li>
+              <li>Serve with fish and sauce. Enjoy hot!</li>
+            </ol>
+            <div class="spice-slider">
+              <label for="spiceLevel">🌶️ Choose Your Spice Level:</label><br />
+              <input type="range" min="1" max="5" value="3" id="spiceLevel" />
+              <span class="spice-emoji" id="spiceOutput">🌶️🌶️🌶️ Medium</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section class="testimonial">
+      <h3>What People Say</h3>
+      <blockquote>
+        "This is the best bole I've ever tasted. Port Harcourt really knows how
+        to do it!" – Chika
+      </blockquote>
+      <blockquote>
+        "I came for the festival, and the bole stole my heart!" – Timi
+      </blockquote>
+      <blockquote>
+        "The roasted yam and bole mix with pepper sauce is unbeatable — my new
+        favorite comfort food!" – Ada
+      </blockquote>
+      <blockquote>
+        "I didn’t know you could pair it with potato until I tried it here…
+        10/10 combo plate!" – Kelvin
+      </blockquote>
+    </section>
+
+    <section class="nutrition-facts">
+      <h3>Nutrition Facts (Per Serving)</h3>
+      <ul>
+        <li>Calories: 250</li>
+        <li>Protein: 5g</li>
+        <li>Fiber: 3g</li>
+        <li>Fat: 10g</li>
+      </ul>
+    </section>
+
+    <section class="fun-fact">
+      <h3>🔥 Did You Know?</h3>
+      <p>
+        Versions of grilled plantain exist in Ghana, Cameroon, and the Caribbean
+        — but only Port Harcourt’s comes with that iconic spicy fish twist!
+      </p>
+    </section>
+
+    <section class="gallery">
+      <h3>Bole Moments Worth Sharing 🍽️</h3>
+      <div class="gallery-grid">
+        <img
+          src="https://s3.amazonaws.com/shecodesio-production/uploads/files/000/172/311/original/vendor.jpg?1755294680"
+          alt="Bole vendor"
+        />
+        <img
+          src="https://s3.amazonaws.com/shecodesio-production/uploads/files/000/172/312/original/eating.jpg?1755294779"
+          alt="Friends sharing bole"
+        />
+        <img
+          src="https://s3.amazonaws.com/shecodesio-production/uploads/files/000/172/313/original/fish.jpeg?1755294892"
+          alt="Bole close-up"
+        />
+      </div>
+    </section>
+
+    <section class="order" id="order">
+      <h2>Ready to Taste Summer? 🌞</h2>
+      <p>Place your bole order — spicy, grilled, and unforgettable.</p>
+      <a href="#" class="order-btn">Customize Your Plate</a>
+    </section>
+
+    <section class="outro">
+      <blockquote>
+        “It’s more than just plantain and fish. It’s the warmth of home, the joy
+        of gatherings, the spice of summer.”
+      </blockquote>
+    </section>
+
+    <div class="lightbox" id="lightbox"><img src="" alt="Zoomed image" /></div>
+
+    <script>
+      document.addEventListener("DOMContentLoaded", () => {
+        const sections = document.querySelectorAll("section");
+        const observer = new IntersectionObserver(
+          (entries) => {
+            entries.forEach((entry) => {
+              if (entry.isIntersecting) {
+                entry.target.classList.add("visible");
+              }
+            });
+          },
+          { threshold: 0.2 }
+        );
+        sections.forEach((section) => observer.observe(section));
+      });
+
+      const slider = document.getElementById("spiceLevel");
+      const output = document.getElementById("spiceOutput");
+      const levels = [
+        "Mild 🌶️",
+        "Medium 🌶️🌶️",
+        "Hot 🌶️🌶️🌶️",
+        "Extra Hot 🌶️🌶️🌶️🌶️",
+        "Fiery 🔥🌶️🌶️🌶️🌶️",
+      ];
+      slider.addEventListener("input", () => {
+        output.textContent = levels[slider.value - 1];
+      });
+
+      const lightbox = document.getElementById("lightbox");
+      const lightboxImg = lightbox.querySelector("img");
+      document.querySelectorAll(".gallery-grid img").forEach((img) => {
+        img.addEventListener("click", () => {
+          lightbox.classList.add("active");
+          lightboxImg.src = img.src;
+        });
+      });
+      lightbox.addEventListener("click", () => {
+        lightbox.classList.remove("active");
+      });
+    </script>
+    <footer>
+      This page was coded by
+      <a href="https://www.linkedin.com/in/sharon-ogbonna/" target="_blank"
+        >Sharon Ogbonna</a
+      >
+    </footer>
+  </body>
+</html>
